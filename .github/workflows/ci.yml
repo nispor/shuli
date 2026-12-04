@@ -5,7 +5,8 @@ on:
   pull_request:
 
 jobs:
-  test:
+  integration:
+    name: Integration Test
     runs-on: ubuntu-26.04
     env:
       RUST_TEST_THREADS: "1"

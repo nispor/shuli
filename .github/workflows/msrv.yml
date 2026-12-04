@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: true
 
-    name: MSRV (1.96) build
+    name: MSRV build test
     runs-on: ubuntu-latest
 
     steps:
