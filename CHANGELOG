@@ -1,4 +1,47 @@
 # Changelog
+## [0.5.0] - 2026-12-19
+### Breaking changes
+ - N/A
+
+### New features
+ - N/A
+
+### Bug fixes
+ - WiFi: do not publish a stale `Connected` interface snapshot after a
+   shutdown request; exit the worker before state publication so subscribers
+   observe the final unavailable state instead. (8f7a612)
+ - WiFi: after a PMKID-based authentication or association timeout, drop the
+   stale PMKSA and scan before retrying. mac80211 removes timed-out BSSes from
+   the cfg80211 scan cache, so an immediate full-authentication retry could
+   fail with `-ENOENT`. (71599b3)
+ - MACsec: clear the one-shot SA key as well as its packet number after
+   applying a key, preventing later configuration applies from replacing a
+   live SA or rewinding its packet number. (10834dc)
+
+### Testing
+ - Add hwsim regressions for shutdown-state publication and PMKSA timeout
+   recovery, and update the WiFi, wired, IPsec, and fuzz tests for the typed
+   netlink and MACsec APIs. (8f7a612, 71599b3, 5030661, b13dd03)
+
+### CI, build, dependencies, and other changes
+ - Update the rust-netlink stack to the published 1.0.0 release and release
+   candidates, including `netlink-packet-core` 1.0.0, `netlink-proto`
+   1.0.0-rc4, `rtnetlink` 1.0.0-rc2, and `wl-nl80211` 1.0.0-rc2; adapt the
+   AP, WiFi, wired, IPsec, daemon, and fuzz code to the published typed APIs
+   and remove the Git patches. (5030661)
+ - Add shared `shuli-core::wifi_wire` helpers for WiFi information elements,
+   EAPOL key data, and FT/RSN encodings, replacing reliance on unstable
+   packet-crate convenience APIs. (5030661)
+ - Select the ring crypto provider explicitly for EAP-TLS client and server
+   builders, avoiding deprecated rustls APIs while retaining the intended
+   provider choice. (e1f6c2d)
+ - Resolve a non-zero generic-netlink family ID for synthetic nl80211 test
+   messages, and use the published `wl-nl80211` release candidate in the
+   excluded fuzz workspace so CI works with the upgraded serializer.
+   (b13dd03)
+ - Gate the EAP request buffering helper behind the `enterprise` feature to
+   avoid dead-code failures in minimal feature builds. (10834dc)
+
 ## [0.4.0] - 2026-12-09
 ### Breaking changes
  - Replace the polled multi-interface `WifiClient::run()` API with a manager
